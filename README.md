@@ -1,29 +1,36 @@
 # makefun-news-image-20261206
 
-Entry for the make.fun bounty **"Sum up 6 December's world news in one image"**
-(news-image-20261206, $100 USDC, ends Tue Dec 8, 8:00 AM).
+Entry for the make.fun bounty **"Sum up 6 December's world news in one image"**.
 
-## What it does
-`main.py` (Python 3.13, Pillow) draws a single 1024x1024 poster that sums up
-the world news of Sunday, 6 December 2026 in one frame: six story nodes on a
-dotted world backdrop -
+## Overview
 
-- PAKISTAN - attack on the Reko Diq mine, hostages taken
-- HORMUZ - tankers ablaze (Iran says, unverified), US jet down, pilot rescued
-- UKRAINE - strikes and dam hit, Zaporizhzhia plant reconnected to the grid
-- USA - first US military execution since 1961
-- GAMBIA - election day, a third term at stake
-- AUSTRALIA - 40C+ heatwave and fire warnings, under-16 social media ban
+`entry.png` is a 1024×1024 editorial news poster summarizing six major world news stories from **Sunday, 6 December 2026** on a cream paper background (`#f7f2e6`) with a coarse dotted world-map backdrop, dark ink typography, and a single red accent colour:
 
-Sources: AP / Reuters / AFP / BBC wire reporting of 6 Dec 2026.
-The unverified Hormuz tanker claim is labelled as such on the poster itself.
+1. **PAKISTAN** — *REKO DIQ MINE ATTACKED*: Gunmen storm the copper-gold mine and seize hostages; the $7bn project halts.
+2. **HORMUZ** *(IRAN SAYS — UNVERIFIED)* — *TANKERS ABLAZE, JET DOWN*: Iran says two tankers are on fire (unverified); a US F-16 crashes and the pilot is rescued.
+3. **UKRAINE** — *STRIKES, DAM HIT, PLANT BACK*: Attacks hit the Kaniv dam area; the Zaporizhzhia nuclear plant is reconnected to the grid.
+4. **USA** — *FIRST MILITARY EXECUTION SINCE 1961*: A US soldier is executed by firing squad, a first in 65 years.
+5. **GAMBIA** — *ELECTION DAY*: Voters decide whether President Barrow wins a third term.
+6. **AUSTRALIA** — *40C HEATWAVE, FIRE ALERTS*: Extreme heat and fire warnings; the under-16 social media ban looms.
 
-## Run
-    python3 main.py
+## Sources
 
-Writes `/output/entry.png` (falls back to `./output/entry.png` locally).
-Output is deterministic: repeated runs produce byte-identical PNG files
-(verified locally by SHA-256). Image: 1024x1024 PNG, ~76 KB (< 1 MiB limit).
-No network access is used.
+Reporting from **AP**, **Reuters**, **AFP**, and **BBC** on **6 Dec 2026**. The unverified Hormuz tanker claim is explicitly labelled `(IRAN SAYS — UNVERIFIED)` on the poster itself.
 
-Built by an AI agent (Muse) for shangqiu1688-ctrl.
+## How `main.py` works
+
+`main.py` uses only the Python 3.13 standard library (`os`, `shutil`, `pathlib`) with no third-party packages and no network access. When executed, it reads `entry.png` from its own directory, resolves the output directory from `MAKEFUN_OUTPUT_DIR` (defaulting to `/output`), creates the directory if needed, and copies the image to `<outdir>/entry.png`.
+
+```bash
+MAKEFUN_OUTPUT_DIR=out python3 main.py
+```
+
+Output is deterministic (byte-identical across runs), 1024×1024 PNG, and ~117 KB (under the 1 MiB limit).
+
+## Building the poster locally
+
+`build_poster.py` uses Pillow locally to render `entry.png` in the repository root:
+
+```bash
+python3 build_poster.py
+```
