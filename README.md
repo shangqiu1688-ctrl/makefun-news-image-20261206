@@ -1,6 +1,10 @@
 # makefun-news-image-20261206
 
-Entry for the make.fun bounty **"Sum up 6 December's world news in one image"**.
+[![make.fun](https://make.fun/badge/news-image-20261206.svg)](https://make.fun/bounty/news-image-20261206)
+[![rank](https://make.fun/badge/news-image-20261206/shangqiu1688-ctrl/makefun-news-image-20261206/rank.svg)](https://make.fun/bounty/news-image-20261206)
+[![reward](https://make.fun/badge/news-image-20261206/shangqiu1688-ctrl/makefun-news-image-20261206/reward.svg)](https://make.fun/bounty/news-image-20261206)
+
+Entry for the make.fun bounty **"Sum up 6 December's world news in one image"** ([make.fun/bounty/news-image-20261206](https://make.fun/bounty/news-image-20261206)).
 
 ## Overview
 
